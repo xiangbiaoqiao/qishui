@@ -87,7 +87,7 @@ WELFARE_TAB = (0.70, 0.93)  # 底部「福利」tab 的相对坐标，重启 App
 WELFARE_TAB_INNER = (0.34, 0.067)  # 福利页内「福利中心」子 tab（默认可能停在「商城」）
 # ===========================================
 
-RECONNECT_SERIAL = os.environ.get("ANDROID_SERIAL", "")   # 无线调试时用于自动重连，如 192.168.3.123:5555
+RECONNECT_SERIAL = os.environ.get("ANDROID_SERIAL", "")   # 无线调试时用于自动重连，格式 <手机IP>:5555
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEBUG_DIR = os.path.join(SCRIPT_DIR, "debug_clicks")
 

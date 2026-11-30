@@ -90,7 +90,7 @@ if ($after -match [regex]::Escape($target)) {
 } else {
     Say ""
     Say "[失败] 连接没建立。排查：" Red
-    Say "  1. 手机和电脑是否同一 WiFi（电脑: 192.168.3.119）"
+    Say "  1. 手机和电脑是否在同一 WiFi 网络"
     Say "  2. 手机防火墙/华为的'网络加速'是否拦截"
     Say "  3. 重新插线再跑一次本脚本"
     & $adb devices

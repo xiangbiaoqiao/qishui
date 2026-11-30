@@ -26,7 +26,11 @@ if (Test-Path $lastFile) {
 
 # 本机所在的 /24 网段
 $localIP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -like "192.168.*" -or $_.IPAddress -like "10.*" } | Select-Object -First 1).IPAddress
-if (-not $localIP) { $localIP = "192.168.3.119" }
+if (-not $localIP) {
+    Say "无法确定本机 IP，请确认网络连接后再试" Red
+    Read-Host "回车退出"
+    exit 1
+}
 $prefix = ($localIP -split "\.")[0..2] -join "."
 
 Say "[1/2] 尝试已知地址..."
