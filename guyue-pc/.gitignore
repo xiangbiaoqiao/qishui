@@ -1,0 +1,23 @@
+debug_clicks/
+__pycache__/
+*.pyc
+*.bak
+
+# 调试截图不提交
+*.png
+*.jpg
+*.jpeg
+
+# 本机运行状态（每台机器自己生成，别提交）
+vip_state.json
+audio_state.json
+
+# 打包产物 / 第三方工具（体积大，走 Release 附件，不进仓库）
+dist/
+platform-tools/
+发布到GitHub.ps1
+_pkgtest*/
+
+# ����ʱ��־
+_run_*.log
+_gui.pid

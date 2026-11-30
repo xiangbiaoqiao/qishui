@@ -1,0 +1,14 @@
+# 二进制工具，由 setup.bat 自动下载
+platform-tools/
+scrcpy-win64-*/
+
+# 运行产物
+last_ip.txt
+debug_clicks/
+__pycache__/
+*.pyc
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
