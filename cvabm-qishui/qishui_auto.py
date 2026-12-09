@@ -85,6 +85,9 @@ PLAYER_PAGE_HINTS = ("听抖音", "发现", "我的")   # 汽水播放页底部�
 RESCUE_IDLE = 20            # 连续多少轮无命中且无倒计时 → 开始分级脱困
 WELFARE_TAB = (0.70, 0.93)  # 底部「福利」tab 的相对坐标，重启 App 后用它回去
 WELFARE_TAB_INNER = (0.34, 0.067)  # 福利页内「福利中心」子 tab（默认可能停在「商城」）
+WELFARE_HEADER_Y_MAX = 0.15        # 顶部子 tab 栏纵坐标上限（相对屏高）
+WELFARE_CENTER_TAB_TEXT = "福利中心"
+MALL_TAB_TEXT = "商城"
 # ===========================================
 
 RECONNECT_SERIAL = os.environ.get("ANDROID_SERIAL", "")   # 无线调试时用于自动重连，格式 <手机IP>:5555
@@ -495,6 +498,20 @@ def on_player_page(nodes):
     return has_tab and not has_target
 
 
+def try_enter_welfare_center(node_list, sh, screen):
+    """停在福利页「商城」子 tab 时，通过 OCR 坐标点击顶部「福利中心」切回。"""
+    if not node_list:
+        return False
+    max_y = sh * WELFARE_HEADER_Y_MAX
+    header_node_list = [node for node in node_list if node[2] <= max_y]
+    if not any(MALL_TAB_TEXT in node[0] for node in header_node_list):
+        return False
+    for node in header_node_list:
+        if WELFARE_CENTER_TAB_TEXT in node[0]:
+            return do_click(node[1], node[2], WELFARE_CENTER_TAB_TEXT, node[0], "ocr", screen)
+    return False
+
+
 def rescue(level, sw, sh):
     """分级脱困：返回x2 → 强杀重启并回福利中心 → 同上（更耐心）"""
     if level == 1:
@@ -548,6 +565,7 @@ def main():
     try:
         while True:
             clicked = False
+            screen = None
 
             # 主通道：OCR。奖励弹窗等覆盖层 uiautomator 抓不到，必须靠 OCR
             nodes = []
@@ -601,6 +619,13 @@ def main():
                 time.sleep(POLL_INTERVAL)
                 continue
 
+            # 停在福利页「商城」子 tab（未见领时长且未见免费听天数）→ 自动切到「福利中心」
+            if days is None and try_enter_welfare_center(nodes, sh, screen):
+                idle = 0
+                rescue_level = 0
+                time.sleep(2.0)
+                continue
+
             idle += 1
             if idle % 10 == 0:
                 print(f"· 等待中…（{idle} 轮，未发现可点按钮）")
@@ -619,7 +644,9 @@ def main():
             if rescue_level <= 1 and idle >= 20 and on_player_page(nodes):
                 print("  [脱困] 回到福利中心")
                 adb(["shell", "input", "tap", str(int(sw * WELFARE_TAB[0])), str(int(sh * WELFARE_TAB[1]))])
-                time.sleep(4)
+                time.sleep(3)
+                adb(["shell", "input", "tap", str(int(sw * WELFARE_TAB_INNER[0])), str(int(sh * WELFARE_TAB_INNER[1]))])
+                time.sleep(3)
                 idle = 0
                 rescue_level = 2
                 continue

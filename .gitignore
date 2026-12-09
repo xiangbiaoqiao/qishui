@@ -2,6 +2,9 @@
 platform-tools/
 scrcpy-win64-*/
 
+# APK 从手机抽取，130MB 不入库
+*.apk
+.openidea
 # 运行产物
 last_ip.txt
 debug_clicks/

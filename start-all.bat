@@ -25,6 +25,8 @@ timeout /t 6 >nul
 echo [4/5] Open welfare page...
 "%ADB%" shell input tap 760 2244 >nul 2>&1
 timeout /t 4 >nul
+"%ADB%" shell input tap 369 162 >nul 2>&1
+timeout /t 2 >nul
 
 echo [5/5] Start watchdog + bot...
 start "watchdog" /min cmd /c "%~dp0watchdog.bat"
